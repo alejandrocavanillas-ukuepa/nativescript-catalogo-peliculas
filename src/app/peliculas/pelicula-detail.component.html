@@ -1,0 +1,16 @@
+<ActionBar [title]="pelicula?.titulo || 'Detalle'">
+    <NavigationButton text="Catálogo" android.systemIcon="ic_menu_back" (tap)="onBackTap()"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="p-20" *ngIf="pelicula">
+    <Label [text]="pelicula.titulo" class="h2 font-weight-bold m-b-5" textWrap="true"></Label>
+    <Label [text]="pelicula.anio + ' | ' + pelicula.genero" class="h4 text-muted m-b-15"></Label>
+    
+    <Label text="Director:" class="font-weight-bold"></Label>
+    <Label [text]="pelicula.director" class="body m-b-15"></Label>
+
+    <Label text="Sinopsis:" class="font-weight-bold"></Label>
+    <Label [text]="pelicula.sinopsis" class="body m-b-20" textWrap="true"></Label>
+
+    <Label *ngIf="androidBadge" [text]="androidBadge" class="p-10 text-center" style="background-color: #2E7D32; color: white; border-radius: 6;"></Label>
+</StackLayout>

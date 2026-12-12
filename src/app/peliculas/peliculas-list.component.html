@@ -1,0 +1,18 @@
+<ActionBar class="action-bar">
+    <NavigationButton visibility="hidden"></NavigationButton>
+    <GridLayout columns="50, *, 40">
+        <Label col="0" class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+        <Label col="1" class="action-bar-title" text="Catálogo de Películas"></Label>
+        <Image col="2" src="res://movie_icon" width="28" height="28"></Image>
+    </GridLayout>
+</ActionBar>
+
+<ScrollView>
+    <StackLayout class="p-15">
+        <StackLayout *ngFor="let p of peliculas" class="movie-card" [nsRouterLink]="['/peliculas/detail', p.id]">
+            <Label [text]="p.titulo" class="movie-title" textWrap="true"></Label>
+            <Label [text]="p.genero + ' • ' + p.anio" class="movie-meta"></Label>
+            <Label [text]="'Dir. ' + p.director" class="movie-director"></Label>
+        </StackLayout>
+    </StackLayout>
+</ScrollView>
